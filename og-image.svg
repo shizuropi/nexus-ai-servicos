@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="NEXUS AI Sprint, loja organizada em 7 dias, de R$ 899,00 por R$ 449,50 na primeira compra">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="1" stop-color="#0d1b2e"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="260" fill="#14b8a6" opacity="0.14"/>
+  <circle cx="90" cy="610" r="220" fill="#38bdf8" opacity="0.10"/>
+  <rect x="80" y="72" width="72" height="72" rx="16" fill="#0b1424" stroke="#22304d"/>
+  <path d="M100 126V90h8.2L124 112.2V90h10v36h-8.2L110 103.8V126z" fill="url(#acc)"/>
+  <text x="172" y="122" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#f4f7ff" letter-spacing="2">NEXUS AI</text>
+  <text x="80" y="252" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800" fill="#ffffff">Loja organizada</text>
+  <text x="80" y="340" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800" fill="#ffffff">em <tspan fill="#2dd4bf">7 dias</tspan></text>
+  <text x="80" y="402" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#c7d2e4">Vitrine · 15 conteúdos · roteiros · WhatsApp · calendário</text>
+  <rect x="80" y="448" width="620" height="96" rx="48" fill="url(#acc)"/>
+  <text x="390" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#04211d">R$ 449,50 na 1ª compra</text>
+  <text x="80" y="592" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#aebbd4">De R$ 899,00 · 50% OFF · suporte de 1 mês incluso</text>
+</svg>

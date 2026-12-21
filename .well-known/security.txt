@@ -1,0 +1,8 @@
+Contact: mailto:nexus.ai.servicos@gmail.com
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://nexus-ai-servicos.pages.dev/.well-known/security.txt
+
+
+
+

@@ -1,0 +1,25 @@
+{
+  "name": "NEXUS AI Sprint",
+  "short_name": "NEXUS AI",
+  "description": "Vitrine, conteúdos, roteiros e atendimento organizados em 7 dias para lojas de roupas e acessórios.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/arte-fundador.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
