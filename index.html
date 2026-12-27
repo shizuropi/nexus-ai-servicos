@@ -111,3 +111,83 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);f
 <p>Termos resumidos: vale a lista de entregáveis da proposta aprovada; condições completas de cancelamento, reembolso e aceite constam da proposta/aceite aprovado antes do início.</p>
 <p>Privacidade: usamos os dados que você enviar por e-mail ou formulário apenas para responder, avaliar o escopo e, se houver contrato, executar o trabalho. Esta página não usa analytics nem cookies de rastreamento.</p></div></footer>
 <script>(function(){var q=document.getElementById('busca-servicos'),chips=[].slice.call(document.querySelectorAll('[data-filter]')),cards=[].slice.call(document.querySelectorAll('#servicos [data-cat]')),out=document.getElementById('resultado-servicos'),cat='todos';function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}function apply(){var term=norm(q.value.trim()),n=0;cards.forEach(function(c){var ok=(cat==='todos'||c.dataset.cat.split(' ').indexOf(cat)>-1)&&(!term||norm(c.textContent).indexOf(term)>-1);c.classList.toggle('hidden-card',!ok);if(ok)n++});out.textContent=n===1?'1 serviço encontrado.':n+' serviços encontrados.'}chips.forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.filter;chips.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply()})});q.addEventListener('input',apply);apply()})();</script><script src="suporte-24h.js" defer></script></body></html>
+
+<style>
+#renda-100 .r100-intro{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.35);border-radius:14px;padding:14px 16px;margin:14px 0;line-height:1.55}
+#renda-100 .r100-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#renda-100 .r100-chip{cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;border-radius:999px;padding:7px 12px;font:inherit;font-size:.85rem}
+#renda-100 .r100-chip[aria-pressed="true"]{background:#2dd4bf;color:#06231f;font-weight:700;border-color:#2dd4bf}
+#renda-100 .r100-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+#renda-100 .r100-card{border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.04);display:flex;flex-direction:column}
+#renda-100 .r100-visual{height:104px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+#renda-100 .r100-visual small{position:absolute;left:8px;bottom:6px;font-size:.62rem;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:999px}
+#renda-100 .r100-visual b{position:absolute;right:8px;top:6px;font-size:.75rem;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:999px}
+#renda-100 .r100-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+#renda-100 .r100-body h3{margin:0;font-size:1rem;line-height:1.3}
+#renda-100 .r100-cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+#renda-100 .r100-body p{margin:0;font-size:.86rem;line-height:1.45;opacity:.92}
+#renda-100 .r100-meta{font-size:.78rem;opacity:.8}
+#renda-100 .r100-price{font-size:1.25rem;font-weight:800;color:#2dd4bf}
+#renda-100 .r100-price small{font-size:.72rem;font-weight:600;color:inherit;opacity:.85}
+#renda-100 .r100-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+#renda-100 .r100-actions button,#renda-100 .r100-actions a{cursor:pointer;border-radius:999px;padding:8px 12px;font:inherit;font-size:.82rem;text-decoration:none;border:1px solid rgba(45,212,191,.6);background:transparent;color:inherit}
+#renda-100 .r100-actions a{background:#2dd4bf;color:#06231f;font-weight:700}
+#renda-100 .r100-demo{display:none;border-top:1px dashed rgba(255,255,255,.3);padding:12px;background:rgba(0,0,0,.25)}
+#renda-100 .r100-demo.open{display:block}
+#renda-100 .r100-demo .r100-screen{font-size:2.6rem;text-align:center;animation:r100bounce 1.2s ease-in-out infinite alternate}
+#renda-100 .r100-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:10px 0}
+#renda-100 .r100-bar i{display:block;height:100%;width:0;background:#2dd4bf;animation:r100play 6s linear infinite}
+#renda-100 .r100-demo ol{margin:8px 0;padding-left:20px;font-size:.84rem;line-height:1.5}
+#renda-100 .r100-pager{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0}
+#renda-100 .r100-pager button{cursor:pointer;border-radius:999px;padding:9px 16px;font:inherit;border:1px solid rgba(45,212,191,.6);background:transparent;color:inherit}
+#renda-100 .r100-pager button:disabled{opacity:.4;cursor:default}
+@keyframes r100bounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-8px) scale(1.08)}}
+@keyframes r100play{from{width:0}to{width:100%}}
+@media(max-width:900px){#renda-100 .r100-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){#renda-100 .r100-grid{grid-template-columns:repeat(2,1fr);gap:10px}#renda-100 .r100-visual{height:78px;font-size:2.2rem}#renda-100 .r100-body{padding:10px}#renda-100 .r100-body h3{font-size:.9rem}#renda-100 .r100-body p{font-size:.79rem}#renda-100 .r100-price{font-size:1.05rem}}
+</style>
+<script>
+(function(){
+var s=document.getElementById('renda-100');if(!s)return;var d=s.querySelector('details');if(!d)return;
+var C=[['💻','Monte a oferta, organize o canal digital e publique com roteiro simples de atendimento.'],['🛍️','Organize produtos, preços e atendimento para vender no bairro e pelo WhatsApp.'],['💅','Ideia explicativa de beleza e cuidados: organize agenda, preços e divulgação do profissional habilitado.'],['🏠','Defina o serviço, monte checklist, orçamento claro e agenda de visitas.'],['🍲','Monte cardápio enxuto, precifique por porção e organize pedidos e entregas.'],['🎓','Estruture aulas ou material, defina público, preço por turma e rotina de estudo.'],['🎨','Crie amostras, monte catálogo de peças e organize encomendas e prazos.'],['🛵','Organize rotas, área de atendimento, taxas e comunicação com o cliente.'],['🌿','Ideia explicativa de bem-estar e apoio: organize rotina, agenda e divulgação, sem substituir profissional habilitado.'],['🏪','Organize a presença do negócio local: vitrine, perfil, cardápio, atendimento e números.']];
+var items=[],cats=[],cat=-1;
+d.querySelectorAll('h3,li').forEach(function(el){if(el.tagName==='H3'){cat++;cats.push(el.textContent.replace(/\s*\(.*\)\s*$/,''));}else{items.push({n:items.length+1,cat:cat,text:el.textContent.trim()});}});
+if(items.length!==100)return;
+var sum=d.querySelector('summary');if(sum)sum.textContent='Ver o catálogo dos 100 extras (grade, foto ilustrativa, vídeo demo, preço e entrega)';
+d.querySelectorAll('h3,ol').forEach(function(el){el.remove();});
+var intro=document.createElement('div');intro.className='r100-intro';
+intro.innerHTML='<strong>Catálogo dos 100 extras — como ler:</strong> grade lado a lado (2 colunas no celular, 20 itens por página, sem rolagem gigante). Cada card tem visual ilustrativo próprio (não é foto real do serviço), explicação curta, preço starter abaixo de R$ 150 terminando em 9 e tempo de entrega do starter pela equipe após aprovação e insumos. O botão de vídeo abre uma <strong>demonstração animada da categoria</strong> — não é vídeo real nem vídeo individual daquele serviço. Sem promessa de venda. Itens regulados/pessoais são ideias explicativas: não vendemos o serviço regulado; o starter é só organização/divulgação.';
+d.parentNode.insertBefore(intro,d);
+var chips=document.createElement('div');chips.className='r100-chips';chips.setAttribute('aria-label','Filtrar por categoria');
+var grid=document.createElement('div');grid.className='r100-grid';
+var pager=document.createElement('div');pager.className='r100-pager';
+d.appendChild(chips);d.appendChild(grid);d.appendChild(pager);
+function price(it){var t=it.text.toLowerCase();if(/automação|crm|consultoria|social media|anúncios|treinamento de atendimento/.test(t))return[149,'premium recorrente/complexo','48h'];var h=(t.match(/(\d+)–(\d+) h/)||[])[2]|0,sd=(t.match(/(\d+)–(\d+) dias/)||[])[2]|0;if(h>=30||sd>=21)return[99,'premium','48h'];if(h>=20||sd>=7)return[79,'completo','48h'];if(sd<=3&&h<=10)return[29,'simples','até 4h úteis'];return[49,'padrão','24h'];}
+var cards=items.map(function(it){
+var parts=it.text.split(' — '),name=parts[0],meta=parts.slice(1).join(' — '),p=price(it),reg=(it.cat===2||it.cat===8);
+var card=document.createElement('article');card.className='r100-card';card.dataset.cat=it.cat;card.dataset.n=it.n;
+card.innerHTML='<div class="r100-visual" role="img" aria-label="Visual ilustrativo de '+name+'" style="background:linear-gradient(135deg,hsl('+((it.n*37)%360)+',70%,32%),hsl('+((it.n*37+70)%360)+',75%,18%))">'+C[it.cat][0]+'<b>#'+it.n+'</b><small>visual ilustrativo</small></div>'+
+'<div class="r100-body"><span class="r100-cat">'+cats[it.cat]+'</span><h3>'+it.n+'. '+name+'</h3><p>'+C[it.cat][1]+'</p>'+
+(reg?'<p><strong>Ideia explicativa:</strong> não vendemos este serviço regulado/pessoal; o starter abaixo é só organização e divulgação.</p>':'')+
+'<p class="r100-meta">Para começar: '+meta+'</p><div class="r100-price">R$ '+p[0]+' <small>starter '+p[1]+'</small></div>'+
+'<p class="r100-meta">⏱ Entrega do starter pela equipe: <strong>'+p[2]+'</strong> após aprovação e insumos. Sem promessa de venda.</p>'+
+'<div class="r100-actions"><button type="button" class="r100-video">▶ Vídeo demo da categoria</button><a href="mailto:nexus.ai.servicos@gmail.com?subject='+encodeURIComponent('Quero o starter #'+it.n+' '+name+' (R$ '+p[0]+')')+'">Pedir starter</a></div></div>'+
+'<div class="r100-demo"><div class="r100-screen">'+C[it.cat][0]+'</div><div class="r100-bar"><i></i></div><strong>Demonstração animada da categoria “'+cats[it.cat]+'”</strong><ol><li>Organize a oferta de “'+name+'” e o público.</li><li>Execute o passo principal com checklist e preço fechado.</li><li>Revise, entregue e peça avaliação do cliente.</li></ol><p class="r100-meta">Vídeo demonstrativo ilustrativo da categoria — não é gravação real deste serviço.</p></div>';
+card.querySelector('.r100-video').addEventListener('click',function(){card.querySelector('.r100-demo').classList.toggle('open');});
+grid.appendChild(card);return card;});
+var filter=-1,page=0,PER=20;
+function render(){
+var vis=cards.filter(function(c){return filter<0||+c.dataset.cat===filter;});
+var pages=Math.max(1,Math.ceil(vis.length/PER));if(page>=pages)page=pages-1;
+cards.forEach(function(c){c.style.display='none';});
+vis.slice(page*PER,page*PER+PER).forEach(function(c){c.style.display='';});
+pager.innerHTML='';
+var prev=document.createElement('button');prev.textContent='← Anterior';prev.disabled=page===0;prev.onclick=function(){page--;render();};
+var info=document.createElement('span');info.textContent='Página '+(page+1)+' de '+pages+' · '+vis.length+' itens · '+PER+' por página';
+var next=document.createElement('button');next.textContent='Próxima →';next.disabled=page>=pages-1;next.onclick=function(){page++;render();};
+pager.appendChild(prev);pager.appendChild(info);pager.appendChild(next);
+chips.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.f===filter?'true':'false');});}
+['Todos os 100'].concat(cats).forEach(function(label,i){var b=document.createElement('button');b.type='button';b.className='r100-chip';b.dataset.f=i-1;b.textContent=label;b.onclick=function(){filter=i-1;page=0;render();};chips.appendChild(b);});
+render();
+})();
+</script>
