@@ -239,3 +239,5 @@ var egrid=$('.r100-grid',ex);if(egrid&&egrid.parentNode){egrid.parentNode.insert
 wire(ebar,ecards,ecount,ecards.length,'extras abaixo de R$ 150',function(){hide($('.r100-pager',ex))});}
 });
 </script>
+
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a').forEach(function(a){if(/promoção de 50%|promo[cç][aã]o/i.test(a.textContent)){a.href='#novos-precos';a.textContent='Ver serviços abaixo de R$ 100'}if(/Pedir análise/i.test(a.textContent)){a.href='#novos-precos';a.textContent='Ver serviços e comprar'}});var seen={};document.querySelectorAll('.nav nav a').forEach(function(a){var k=a.textContent.trim();if(seen[k])a.remove();seen[k]=1});document.querySelectorAll('.hero .note').forEach(function(p){p.textContent='Escolha um serviço acima e finalize pelo link de pagamento dele. Sem promessa de venda ou faturamento.'})});</script>
