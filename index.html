@@ -191,3 +191,51 @@ chips.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-presse
 render();
 })();
 </script>
+
+<!-- NEXUS upgrade: busca, filtros, ordenacao, 3 passos, FAQ e mobile -->
+<style>
+.nx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.nx-step{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.04)}.nx-step b{color:var(--accent);display:block;margin-bottom:6px}
+.nx-tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0 8px}.nx-tools input,.nx-tools select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1426;color:var(--text);padding:12px 14px;font-size:16px}
+.nx-count{color:var(--muted);margin:8px 0 18px;font-weight:700}.nx-trust{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;color:var(--muted)}.nx-trust b{color:var(--text)}
+#novos-precos article a{display:block;text-align:center;margin-top:14px}
+@media(max-width:760px){.nx-steps{grid-template-columns:1fr}.nx-tools{grid-template-columns:1fr}.wrap{padding:0 14px}section{padding:36px 0}.nav nav{display:none}.hero{padding-top:34px}.btn{width:100%;text-align:center}.cta-row .btn{flex:1 1 100%}#novos-precos article{padding:20px}.r100-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.r100-card{padding:14px!important}h1{font-size:2.35rem}}
+@media(max-width:420px){.r100-grid{grid-template-columns:1fr!important}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+var price=function(el){var m=(el.textContent||'').match(/R\$\s*([0-9]+(?:[.,][0-9]{2})?)/);return m?parseFloat(m[1].replace(',','.')):0};
+var hide=function(el){if(el)el.style.display='none'};
+['preco','servicos'].forEach(function(id){hide(document.getElementById(id))});
+$$('section').forEach(function(s){var h=$('h2',s);if(h&&/Serviços avulsos/i.test(h.textContent))hide(s)});
+hide($('.mock'));
+var promo=$('.promo-banner');if(promo)promo.innerHTML='Serviços principais abaixo de R$ 100 · 100 extras abaixo de R$ 150 · escolha, clique em Comprar/Pedir e finalize pelo link de pagamento.';
+$$('a[href="#preco"],a[href="#servicos"]').forEach(function(a){a.href='#novos-precos';if(/preço|serviços/i.test(a.textContent))a.textContent='Serviços'});
+$$('.hero a').forEach(function(a){if(/Quero o Sprint/i.test(a.textContent)){a.href='#novos-precos';a.textContent='Ver serviços e comprar'}});
+var nav=$('.nav nav');if(nav&&!$('a[href="#renda-100"]',nav)){var l=document.createElement('a');l.href='#renda-100';l.textContent='100 extras';nav.appendChild(l)}
+var cf=document.getElementById('como-funciona');
+if(cf)cf.innerHTML='<span class="eyebrow">Como comprar</span><h2>Em 3 passos, sem se perder</h2><div class="nx-steps"><div class="nx-step"><b>1 · Ache o serviço</b>Use a busca, filtre por categoria e preço e ordene pelo menor preço.</div><div class="nx-step"><b>2 · Clique em Comprar/Pedir</b>Você vai para o link de pagamento já existente do serviço escolhido. Confira nome e valor antes de pagar.</div><div class="nx-step"><b>3 · Envie o material</b>Após a confirmação, envie fotos, textos e acessos combinados. Prazo, revisões e suporte valem conforme a descrição do serviço.</div></div><div class="nx-trust"><b>Confiança sem promessa de venda:</b> entregamos organização, vitrine, conteúdo e processo. Resultado comercial depende do seu produto, preço, atendimento e divulgação — não garantimos faturamento.</div>';
+$$('section').forEach(function(s){var h=$('h2',s);if(h&&/Perguntas frequentes/i.test(h.textContent)){s.innerHTML='<span class="eyebrow">Dúvidas rápidas</span><h2>Perguntas frequentes</h2><details><summary>Como compro?</summary><p>Escolha o serviço, clique em Comprar/Pedir e finalize no link de pagamento do próprio serviço. Confira nome e valor antes de pagar.</p></details><details><summary>Quais são os preços?</summary><p>Serviços principais abaixo de R$ 100. Extras abaixo de R$ 150, com preços terminando em 9.</p></details><details><summary>O que acontece depois do pagamento?</summary><p>Você envia o material combinado e a execução segue o prazo, as revisões e o suporte descritos no serviço escolhido.</p></details><details><summary>Vocês garantem vendas?</summary><p>Não. Entregamos estrutura e processo; vendas dependem também de produto, preço, atendimento e divulgação.</p></details>'}});
+function tools(id,cats,priceOpts){var d=document.createElement('div');d.className='nx-tools';d.id=id;d.innerHTML='<input type="search" placeholder="Buscar por palavra (ex.: WhatsApp, site, Instagram)" aria-label="Buscar por palavra"><select aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>'+cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select><select aria-label="Filtrar por preço">'+priceOpts+'</select><select aria-label="Ordenar por preço"><option value="">Ordenar: relevância</option><option value="asc">Preço: menor para maior</option><option value="desc">Preço: maior para menor</option></select>';return d}
+function wire(bar,cards,countEl,total,label,onUse){var q=$('input',bar),sel=$$('select',bar),cat=sel[0],pr=sel[1],ord=sel[2];var grid=cards.length?cards[0].parentNode:null;
+function apply(){if(onUse)onUse();var term=norm(q.value),shown=0;var list=cards.slice();if(ord.value)list.sort(function(a,b){return ord.value==='asc'?a._p-b._p:b._p-a._p});list.forEach(function(c){if(grid)grid.appendChild(c);var ok=(!term||norm(c.textContent).indexOf(term)>-1)&&(!cat.value||c._cat===cat.value)&&(!pr.value||c._p<=parseFloat(pr.value));c.style.display=ok?'':'none';if(ok)shown++});countEl.textContent=shown+' de '+total+' '+label+(shown===0?' — nenhum resultado. Limpe a busca ou troque o filtro.':'')}
+[q,cat,pr,ord].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply)});return apply}
+var mainSec=document.getElementById('novos-precos');
+if(mainSec){var cards=$$('article',mainSec);cards.forEach(function(c){c._p=price(c);var t=norm(c.textContent);c._cat=/pacote completo/.test(t)?'Pacote completo':/instagram|bio/.test(t)?'Instagram':/whatsapp/.test(t)?'WhatsApp':/anuncio|meta ads/.test(t)?'Anúncios':/planilha|margem/.test(t)?'Gestão e preços':/calendario|conteudo/.test(t)?'Conteúdo':/site|vitrine|catalogo/.test(t)?'Site e vitrine':'Geral';var a=$('a',c);if(a&&!/comprar|pedir/i.test(a.textContent))a.textContent='Comprar · '+a.textContent;var tag=document.createElement('p');tag.className='nx-count';tag.textContent=c._cat;c.appendChild(tag)});
+var cats=[];cards.forEach(function(c){if(cats.indexOf(c._cat)<0)cats.push(c._cat)});
+var steps=document.createElement('div');steps.innerHTML='<div class="nx-steps"><div class="nx-step"><b>1 · Busque e filtre</b>Por palavra, categoria e preço.</div><div class="nx-step"><b>2 · Clique em Comprar</b>Finalize no link de pagamento do serviço.</div><div class="nx-step"><b>3 · Envie o material</b>Execução conforme a descrição.</div></div>';
+var bar=tools('nx-main-tools',cats,'<option value="">Qualquer preço</option><option value="49">Até R$ 49</option><option value="69">Até R$ 69</option><option value="99">Até R$ 99</option>');
+var count=document.createElement('p');count.className='nx-count';count.setAttribute('aria-live','polite');count.textContent=cards.length+' serviços principais abaixo de R$ 100';
+var grid=cards.length?cards[0].parentNode:null;if(grid){mainSec.insertBefore(steps,grid);mainSec.insertBefore(bar,grid);mainSec.insertBefore(count,grid)}
+wire(bar,cards,count,cards.length,'serviços principais abaixo de R$ 100');}
+var ex=document.getElementById('renda-100');
+if(ex){var det=$('details',ex);if(det)det.open=true;var ecards=$$('.r100-card',ex);ecards.forEach(function(c){c._p=price(c);if(c._p>=150||Math.round(c._p)%10!==9){c._p=c._p>=150?149:Math.max(9,Math.floor(c._p/10)*10+9);var pe=$('.r100-price',c);if(pe)pe.innerHTML='R$ '+c._p+' <small>à vista</small>'}var ce=$('.r100-cat',c);c._cat=ce?ce.textContent.trim():'Geral';var a=$('a',c);if(a&&!/comprar|pedir/i.test(a.textContent))a.textContent='Pedir · '+a.textContent});
+var ecats=[];ecards.forEach(function(c){if(ecats.indexOf(c._cat)<0)ecats.push(c._cat)});
+var ebar=tools('nx-extra-tools',ecats,'<option value="">Qualquer preço</option><option value="49">Até R$ 49</option><option value="99">Até R$ 99</option><option value="149">Até R$ 149</option>');
+var ecount=document.createElement('p');ecount.className='nx-count';ecount.setAttribute('aria-live','polite');ecount.textContent=ecards.length+' extras abaixo de R$ 150, preços terminando em 9';
+var chips=$('.r100-chips',ex);hide(chips);
+var egrid=$('.r100-grid',ex);if(egrid&&egrid.parentNode){egrid.parentNode.insertBefore(ebar,egrid);egrid.parentNode.insertBefore(ecount,egrid)}
+wire(ebar,ecards,ecount,ecards.length,'extras abaixo de R$ 150',function(){hide($('.r100-pager',ex))});}
+});
+</script>
