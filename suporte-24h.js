@@ -8,16 +8,17 @@
   var EMAIL = 'nexus.ai.servicos@gmail.com';
   var MAILTO = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Suporte 24h - preciso de ajuda');
   var HUMANO = '<a href="' + MAILTO + '">falar com um humano por e-mail (' + EMAIL + ')</a>';
-  var PRECOS = 'Preços vigentes da primeira compra:<br>' +
-    '• Sprint: <strong>R$ 319</strong><br>' +
-    '• Vitrine: <strong>R$ 89</strong><br>' +
-    '• Conteúdo: <strong>R$ 109</strong><br>' +
-    '• Atendimento: <strong>R$ 129</strong><br>' +
-    '• Página: <strong>R$ 319</strong><br>' +
-    '• Checklist: <strong>R$ 19</strong><br>' +
-    '• Manutenção: <strong>R$ 129</strong><br>' +
-    'Na primeira compra há <strong>50% de desconto</strong> e <strong>1 mês de suporte</strong>. ' +
-    'Não aplico desconto adicional por aqui; para fechar ou confirmar condições, ' + HUMANO + '.';
+  var PRECOS = 'Preços vigentes — tudo abaixo de R$ 100:<br>' +
+    '• Checklist: <strong>R$ 9</strong><br>' +
+    '• Vitrine: <strong>R$ 39</strong><br>' +
+    '• Conteúdo: <strong>R$ 49</strong><br>' +
+    '• Atendimento WhatsApp: <strong>R$ 59</strong><br>' +
+    '• Combo: <strong>R$ 69</strong><br>' +
+    '• Página: <strong>R$ 79</strong><br>' +
+    '• Sprint: <strong>R$ 99</strong><br>' +
+    '• Manutenção: <strong>R$ 39/mês</strong><br>' +
+    '• Agente IA Nicho: <strong>R$ 69</strong> · Agente IA Completo: <strong>R$ 99</strong><br>' +
+    'Pagamento pelo link Asaas do serviço, no valor exibido. Para fechar ou confirmar condições, ' + HUMANO + '.';
   function norm(s) {
     return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
@@ -29,16 +30,16 @@
     var t = norm(pergunta);
     if (tem(t, ['cpf', 'senha', 'cartao de credito', 'numero do cartao', 'codigo de seguranca', 'cvv', 'dado sensivel', 'dados bancarios']))
       return '⚠️ Por segurança e LGPD, <strong>não envie</strong> CPF, senha, dados de cartão ou qualquer dado sensível por aqui. Este bot é local: nada do que você digita é enviado ou salvo. Se precisar, ' + HUMANO + ' sem incluir dados sensíveis.';
-    if (tem(t, ['sprint'])) return 'O <strong>Sprint</strong> custa <strong>R$ 319</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
-    if (tem(t, ['vitrine'])) return 'A <strong>Vitrine</strong> custa <strong>R$ 89</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
-    if (tem(t, ['conteudo'])) return 'O <strong>Conteúdo</strong> custa <strong>R$ 109</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
-    if (tem(t, ['atendimento'])) return 'O <strong>Atendimento</strong> custa <strong>R$ 129</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
-    if (tem(t, ['pagina']) && !tem(t, ['problema', 'erro', 'bug', 'nao abre', 'quebr'])) return 'A <strong>Página</strong> custa <strong>R$ 319</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
-    if (tem(t, ['checklist'])) return 'O <strong>Checklist</strong> custa <strong>R$ 19</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
-    if (tem(t, ['manutencao'])) return 'A <strong>Manutenção</strong> custa <strong>R$ 129</strong> na primeira compra (50% de desconto na primeira compra, com 1 mês de suporte). Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['sprint'])) return 'O <strong>Sprint</strong> custa <strong>R$ 99</strong>. Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['vitrine'])) return 'A <strong>Vitrine</strong> custa <strong>R$ 39</strong>. Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['conteudo'])) return 'O <strong>Conteúdo</strong> custa <strong>R$ 49</strong>. Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['atendimento'])) return 'O <strong>Atendimento</strong> custa <strong>R$ 59</strong>. Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['pagina']) && !tem(t, ['problema', 'erro', 'bug', 'nao abre', 'quebr'])) return 'A <strong>Página</strong> custa <strong>R$ 79</strong>. Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['checklist'])) return 'O <strong>Checklist</strong> custa <strong>R$ 9</strong>. Para fechar, ' + HUMANO + '.';
+    if (tem(t, ['manutencao'])) return 'A <strong>Manutenção</strong> custa <strong>R$ 39/mês</strong>. Para fechar, ' + HUMANO + '.';
     if (tem(t, ['preco', 'valor', 'quanto custa', 'servico', 'planos', 'plano', 'orcamento', 'catalogo'])) return PRECOS;
     if (tem(t, ['desconto', 'primeira compra', '50%', '50 %', 'promocao', 'oferta', 'cupom']))
-      return 'A condição aprovada é <strong>50% de desconto na primeira compra</strong>, com <strong>1 mês de suporte</strong>. ' + PRECOS;
+      return 'Os preços vigentes já estão abaixo de R$ 100, sem desconto adicional por aqui. ' + PRECOS;
     if (tem(t, ['noir', 'loppi']))
       return 'A <strong>NOIR</strong> fica em <a href="https://loppi.com.br/noir" target="_blank" rel="noopener">loppi.com.br/noir</a>. Não confirmo estoque, prazo nem pagamento por aqui; se precisar de ajuda, ' + HUMANO + '.';
     if (tem(t, ['prazo', 'entrega', 'quando chega', 'demora', 'frete', 'envio', 'rastreio', 'rastrear']))
@@ -53,14 +54,14 @@
     if (tem(t, ['humano', 'atendente', 'pessoa', 'contato', 'email', 'e-mail', 'falar com', 'telefone', 'whatsapp']))
       return 'Você pode ' + HUMANO + '. Eu, o bot, fico disponível 24h aqui na página para preços, serviços e orientações aprovadas.';
     if (tem(t, ['suporte', '24h', '24 h', 'horario', 'funciona']))
-      return 'Este suporte é um <strong>bot local disponível 24h</strong> nesta página, sem custo e sem API paga. A primeira compra inclui <strong>1 mês de suporte</strong>. Quando eu não souber responder, escalo para humano: ' + HUMANO + '.';
+      return 'Este suporte é um <strong>bot local disponível 24h</strong> nesta página, sem custo e sem API paga. Quando eu não souber responder, escalo para humano: ' + HUMANO + '.';
     if (tem(t, ['privacidade', 'lgpd', 'meus dados', 'coleta', 'cookie']))
       return 'Privacidade (LGPD): este bot roda <strong>só no seu navegador</strong>. Ele não envia, não salva e não usa cookies com a conversa. Não digite dados sensíveis (CPF, senha, cartão). Para falar com humano, o e-mail é aberto no seu próprio aplicativo.';
     if (tem(t, ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'hey']))
-      return 'Olá! 👋 Sou o bot de suporte 24h. Posso falar de preços e serviços, do desconto de 50% na primeira compra, da NOIR ou te encaminhar para um humano por e-mail. Como posso ajudar?';
+      return 'Olá! 👋 Sou o bot de suporte 24h. Posso falar de preços e serviços, dos serviços abaixo de R$ 100, da NOIR ou te encaminhar para um humano por e-mail. Como posso ajudar?';
     if (tem(t, ['obrigad', 'valeu', 'tchau', 'ate mais']))
       return 'Por nada! Se precisar de novo, estou aqui 24h. Para falar com uma pessoa, ' + HUMANO + '.';
-    return 'Não sei responder isso com segurança e não vou inventar. Posso ajudar com preços e serviços, 50% na primeira compra, NOIR e contato. Para o seu caso, ' + HUMANO + '.';
+    return 'Não sei responder isso com segurança e não vou inventar. Posso ajudar com preços e serviços abaixo de R$ 100, NOIR e contato. Para o seu caso, ' + HUMANO + '.';
   }
   var host = document.createElement('div');
   host.id = 'suporte-24h';
@@ -121,13 +122,13 @@
     addMsg(q, 'user');
     addMsg(responder(q), 'bot');
   }
-  ['Preços e serviços', '50% na primeira compra', 'NOIR', 'Tenho um problema', 'Falar com humano'].forEach(function (label) {
+  ['Preços e serviços', 'Serviços abaixo de R$ 100', 'NOIR', 'Tenho um problema', 'Falar com humano'].forEach(function (label) {
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'chip'; c.textContent = label;
     c.addEventListener('click', function () { ask(label); });
     chips.appendChild(c);
   });
-  addMsg('Olá! 👋 Sou o bot de <strong>suporte 24h</strong> (local, sem custo). Respondo sobre preços e serviços, 50% na primeira compra e NOIR. Se eu não souber, te encaminho para um humano por e-mail. Não digite dados sensíveis.', 'bot');
+  addMsg('Olá! 👋 Sou o bot de <strong>suporte 24h</strong> (local, sem custo). Respondo sobre preços e serviços abaixo de R$ 100 e NOIR. Se eu não souber, te encaminho para um humano por e-mail. Não digite dados sensíveis.', 'bot');
   function toggle(open) {
     var willOpen = typeof open === 'boolean' ? open : !panel.classList.contains('open');
     panel.classList.toggle('open', willOpen);
